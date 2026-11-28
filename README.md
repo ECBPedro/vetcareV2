@@ -3,15 +3,21 @@
 Sistema de gestão para clínica veterinária (Trabalho II – Engenharia de Software 1, UFBA).
 Feito só com **HTML, CSS e JavaScript** (sem servidor e sem banco de dados). Estilo arquitetural: **monolito modular**.
 
-## Requisitos implementados nessa etapa
+## Requisitos implementados:
 
 | REQ | Requisito | Onde está |
 |---|---|---|
+| 01 | Manter Usuário | `paginas/usuarios.html` (perfil Administrador) |
 | 02 | Autenticar Usuário | `index.html`, `js/api/controllers/auth.controller.js` |
 | 04 | Manter Tutor | `paginas/tutores-animais.html` (perfil Recepcionista) |
 | 05 | Manter Animal | `paginas/tutores-animais.html` |
+| 06 | Manter Veterinário | `paginas/veterinarios.html` (perfil Administrador) |
 | 07 | Agendar Consulta | `paginas/agendar-consulta.html` (perfil Recepcionista) |
+| 08 | Cancelar Consulta | botão "Cancelar" em `paginas/agenda.html` (perfil Recepcionista) |
 | 09 | Consultar Agenda | `paginas/agenda.html` (dia, semana, profissional) |
+| 10 | Registrar Atendimento | `paginas/atendimento.html` (perfil Veterinário), botão "Atender" na agenda |
+| 11 | Manter Prontuário | aba "Histórico" de `paginas/atendimento.html` |
+
 
 As demais telas existem, mas mostram "prevista para uma próxima sprint".
 As decisões que diferem da Etapa 1 estão em [`docs/ADRs-etapa-2.md`](docs/ADRs-etapa-2.md).
