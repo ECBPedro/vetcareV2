@@ -53,3 +53,23 @@ select { background: #fff; }
 .selo.recep { background: #8a5a14; }
 .selo.vet { background: #1f6f64; }
 .selo.inativo { background: #6c7a89; }
+
+/* ---- Atendimento e prontuário ---- */
+.selo.realizada { background: #1b4965; }
+.ficha { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.ficha .avatar { width: 44px; height: 44px; border-radius: 50%; background: #d9eeea; color: #14574e; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.ficha .dados { flex: 1; }
+.ficha .nome { font-weight: 700; color: #14364f; font-size: 1.05rem; }
+.linha-do-tempo { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.registro { display: flex; flex-direction: column; gap: 8px; }
+.registro .cabeca-registro { display: flex; align-items: center; gap: 16px; }
+.registro .marcador { width: 10px; height: 10px; border-radius: 50%; background: var(--verde); flex: none; }
+.registro .data { width: 110px; font-weight: 700; color: var(--azul); }
+.registro .resumo-registro { flex: 1; }
+.registro .detalhe { margin: 0; padding: 12px; border-radius: 8px; background: #f5f7f9; font-size: .9rem; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+.registro .detalhe dt { color: #66727d; }
+.registro .detalhe dd { margin: 0; }
+.paginacao { display: flex; justify-content: center; align-items: center; gap: 16px; color: var(--azul); }
+.paginacao button { background: none; border: 0; font: inherit; color: var(--azul); cursor: pointer; }
+.paginacao button:disabled { color: #a3aeb8; cursor: default; }
+.paginacao .atual { font-weight: 700; }

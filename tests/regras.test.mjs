@@ -89,7 +89,7 @@ test("REQ 08: cancelar libera o horário, não apaga a consulta e só a recepç�
   assert.equal(agenda.horarios({ veterinarioId: 1, data: AMANHA }).dados.find((h) => h.hora === "09:00").livre, true);   // cache invalidado
   const dia = agenda.consultarAgenda({ visao: "dia", data: AMANHA }).dados;
   assert.equal(dia.find((c) => c.id === consulta.id).status, "CANCELADA");                                              // histórico preservado
-  assert.equal(agenda.cancelarConsulta(consulta.id).erro, "Consulta não encontrada ou já cancelada.");                  // cancelar de novo
+  assert.equal(agenda.cancelarConsulta(consulta.id).erro, "Só é possível cancelar consultas agendadas.");                  // cancelar de novo
   entrar("paulo.reis@clinica.com", "vet12345");
   assert.equal(agenda.cancelarConsulta(1).codigo, 403);                                                                  // veterinário não cancela
 });

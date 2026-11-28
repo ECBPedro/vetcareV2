@@ -48,6 +48,9 @@ const PERMISSOES = {
   "usuario:gravar":         ["ADMINISTRADOR"],
   "agenda:consultar":       ["ADMINISTRADOR", "RECEPCIONISTA", "VETERINARIO"],
   "agenda:agendar":         ["RECEPCIONISTA"],
+  "atendimento:registrar":  ["VETERINARIO"],
+  "prontuario:consultar":   ["VETERINARIO"],
+  "auditoria:consultar":    ["ADMINISTRADOR"],
 };
 
 export function temPermissao(perfil, acao) {

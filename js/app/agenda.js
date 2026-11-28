@@ -5,6 +5,12 @@ import { consultarAgenda, cancelarConsulta } from "../api/controllers/agendament
 import { listarVeterinarios } from "../api/controllers/profissionais.controller.js";
 import { hoje, paraBR, nomeDoDia, inicioDaSemana, somarDias } from "../compartilhado/datas.js";
 
+const STATUS = {
+  AGENDADA:  { texto: "Confirmada", classe: "selo" },
+  REALIZADA: { texto: "Realizada",  classe: "selo realizada" },
+  CANCELADA: { texto: "Cancelada",  classe: "selo cancelada" },
+};
+
 const sessao = montarLayout();
 if (sessao) iniciar();
 
@@ -46,10 +52,17 @@ function iniciar() {
     resposta.dados.forEach((c) => corpo.append(criar("tr", {}, [
       criar("td", { texto: paraBR(c.data) }), criar("td", { texto: c.hora, style: "font-weight:700;color:#1b4965" }),
       criar("td", { texto: `${c.animalNome} · ${c.tutorNome}` }), criar("td", { texto: c.veterinarioNome }),
-      criar("td", {}, [criar("span", { texto: c.status === "AGENDADA" ? "Confirmada" : "Cancelada", class: c.status === "AGENDADA" ? "selo" : "selo cancelada" })]),
-      criar("td", {}, podeCancelar && c.status === "AGENDADA"
-        ? [criar("button", { texto: "Cancelar", type: "button", class: "botao perigo pequeno", onclick: () => cancelar(c) })] : []),
+      criar("td", {}, [criar("span", { texto: STATUS[c.status].texto, class: STATUS[c.status].classe })]),
+      criar("td", {}, acoesDa(c)),
     ])));
+  }
+
+  // Recepcionista cancela (REQ 08); veterinário atende as consultas de hoje (REQ 10).
+  function acoesDa(c) {
+    if (c.status !== "AGENDADA") return [];
+    if (podeCancelar) return [criar("button", { texto: "Cancelar", type: "button", class: "botao perigo pequeno", onclick: () => cancelar(c) })];
+    if (ehVeterinario && c.data <= hoje()) return [criar("a", { texto: "Atender", href: `atendimento.html?consulta=${c.id}`, class: "botao secundario pequeno" })];
+    return [];
   }
 
   function cancelar(c) {

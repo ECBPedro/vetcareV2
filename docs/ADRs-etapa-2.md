@@ -28,7 +28,7 @@ Numeração continua a da Etapa 1 (ADR 01 a 04). Todas com status **Aceito**.
 - **Justificativa:** `localStorage` não tem restrições. A regra (`ConflictValidator`, função `agendar`) consulta o **repositório**, nunca o cache, antes de gravar.
 - **Consequências:** (+) regra testada (`tests/regras.test.mjs`). (−) duas abas abertas ao mesmo tempo poderiam, em teoria, agendar o mesmo horário; um banco real resolveria com a restrição.
 
-## ADR 10 – Eventos de domínio, Notificações e Auditoria adiados
-- **O que mudou:** a Etapa 1 previa um barramento de eventos (ConsultaAgendada etc.) consumido por Notificações e Auditoria.
-- **Justificativa:** esses módulos atendem REQ 16 e à trilha de auditoria, fora dos 30% desta Sprint. Os módulos de Cadastro e Agendamento já têm interface pública, então publicar eventos depois não exige reescrevê-los.
-- **Consequências:** (−) nenhum e-mail é enviado e não há trilha de auditoria nesta Sprint. (+) menor escopo, foco nas regras centrais.
+## ADR 10 – Eventos de domínio e Auditoria em versão mínima; Notificações adiadas
+- **O que mudou:** a Etapa 1 previa um barramento de eventos consumido por Notificações e Auditoria. Foi implementado um barramento **em memória** (`compartilhado/eventos.js`) e a Auditoria registra apenas dois eventos, `AtendimentoRegistrado` e `ProntuarioAcessado`. **Notificações (REQ 16) continuam adiadas.**
+- **Justificativa:** o protótipo promete "este acesso será registrado na trilha de auditoria" e dados clínicos exigem rastreabilidade (Segurança e LGPD). O Prontuário só publica o evento; a Auditoria assina, sem um módulo conhecer o outro, como na Etapa 1.
+- **Consequências:** (+) trilha com quem, o quê e quando, sem conteúdo clínico, consultável pelo Administrador (`auditoria.controller.js`). (−) o barramento vive só na página aberta (não há *outbox* nem entrega garantida); a trilha fica no `localStorage` e não há tela para consultá-la; sem Notificações nenhum e-mail é enviado.

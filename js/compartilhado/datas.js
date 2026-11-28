@@ -35,3 +35,12 @@ export function horariosDoExpediente() {
 export function noPassado(data, hora) {
   return new Date(`${data}T${hora}:00`) < new Date();
 }
+
+// Idade em anos completos a partir de "AAAA-MM-DD".
+export function idadeEmAnos(nascimento) {
+  const [ano, mes, dia] = nascimento.split("-").map(Number);
+  const agora = new Date();
+  let idade = agora.getFullYear() - ano;
+  if (agora.getMonth() + 1 < mes || (agora.getMonth() + 1 === mes && agora.getDate() < dia)) idade--;
+  return Math.max(0, idade);
+}

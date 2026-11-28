@@ -20,8 +20,36 @@
   <div class="corpo">
     <nav id="menu" class="menu"></nav>
     <main class="conteudo">
-      <h1>Atendimento</h1>
-      <div class="cartao">Funcionalidade prevista para uma próxima sprint (REQ 10 e 11).</div>
+      <div class="cabecalho"><h1>Atendimento</h1><p class="subtitulo">Registre o atendimento da consulta em andamento.</p></div>
+      <p id="aviso" class="aviso" hidden></p>
+      <div class="filtros"><div><label for="consulta">Consulta a atender (hoje)</label><select id="consulta"></select></div></div>
+
+      <div id="ficha" class="cartao ficha" hidden>
+        <div class="avatar" id="f-iniciais"></div>
+        <div class="dados"><div class="nome" id="f-nome"></div><div class="subtitulo" id="f-detalhes" style="margin:0"></div></div>
+        <span class="selo" id="f-consulta"></span>
+      </div>
+
+      <div class="abas">
+        <button type="button" class="aba ativa" data-aba="atendimento">Atendimento</button>
+        <button type="button" class="aba" data-aba="historico">Histórico</button>
+      </div>
+
+      <form id="form-atendimento" class="cartao formulario" novalidate>
+        <label for="anamnese">Anamnese e observações</label><textarea id="anamnese" name="anamnese"></textarea>
+        <div class="linha">
+          <div><label for="diagnostico">Diagnóstico</label><input id="diagnostico" name="diagnostico"></div>
+          <div><label for="procedimentos">Procedimentos realizados</label><input id="procedimentos" name="procedimentos"></div>
+        </div>
+        <p class="subtitulo">Este acesso será registrado na trilha de auditoria.</p>
+        <div class="acoes"><button type="reset" class="botao secundario">Cancelar</button><button type="submit" class="botao">Salvar atendimento</button></div>
+      </form>
+
+      <section id="painel-historico" hidden>
+        <div class="filtros"><div><label for="animal">Animal</label><select id="animal"></select></div></div>
+        <div id="linha-do-tempo" class="linha-do-tempo"></div>
+        <nav id="paginacao" class="paginacao"></nav>
+      </section>
     </main>
   </div>
 

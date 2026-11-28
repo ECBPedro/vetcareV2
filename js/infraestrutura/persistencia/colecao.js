@@ -6,7 +6,7 @@ export function criarColecao(chave, iniciais = []) {
   const listar = () => {
     let lista = ler(chave);
     if (!lista) {                                   // primeira vez: grava os dados de teste
-      lista = typeof iniciais === "function" ? iniciais() : iniciais;
+      lista = structuredClone(typeof iniciais === "function" ? iniciais() : iniciais);   // cópia: os dados iniciais nunca são alterados
       gravar(chave, lista);
     }
     return lista;

@@ -1,6 +1,9 @@
 // Padrão de todos os controllers: autoriza -> executa o módulo -> devolve { ok, dados } ou { ok:false, erro }.
 import { autorizar } from "./seguranca/autorizacao.js";
 import { ErroDeNegocio } from "../compartilhado/validacao.js";
+import { iniciarAuditoria } from "../modulos/auditoria/index.js";
+
+iniciarAuditoria();   // toda chamada passa por aqui, então a trilha de auditoria está sempre ligada
 
 export function executar(acao, funcao) {
   const autorizacao = autorizar(acao);

@@ -7,7 +7,7 @@ import { ErroDeNegocio } from "../../compartilhado/validacao.js";
 import { hoje, somarDias, inicioDaSemana, horariosDoExpediente, noPassado } from "../../compartilhado/datas.js";
 
 const consultasAtivas = (veterinarioId, data) =>
-  consultas.listar().filter((c) => c.veterinarioId === veterinarioId && c.data === data && c.status === "AGENDADA");
+  consultas.listar().filter((c) => c.veterinarioId === veterinarioId && c.data === data && c.status !== "CANCELADA");   // agendada ou já realizada: o horário continua ocupado
 
 // Horários ocupados do dia — resultado guardado em cache (ADR-04).
 function horasOcupadas(veterinarioId, data) {
@@ -65,7 +65,18 @@ export function consultarAgenda({ visao = "dia", data = hoje(), veterinarioId = 
 // REQ 08: cancela uma consulta agendada e libera o horário.
 export function cancelar(id) {
   const consulta = consultas.buscarPorId(id);
-  if (!consulta || consulta.status !== "AGENDADA") throw new ErroDeNegocio("Consulta não encontrada ou já cancelada.");
+  if (!consulta) throw new ErroDeNegocio("Consulta não encontrada.");
+  if (consulta.status !== "AGENDADA") throw new ErroDeNegocio("Só é possível cancelar consultas agendadas.");
   consultas.salvar({ ...consulta, status: "CANCELADA" });   // não apaga: o histórico fica (ADR 07 da Etapa 1)
   invalidar(`agenda:${consulta.veterinarioId}:${consulta.data}`);   // o horário volta a aparecer livre
+}
+
+// Usadas pelo módulo Prontuário (REQ 10), sempre pela interface pública (index.js).
+export const buscarConsulta = (id) => consultas.buscarPorId(id);
+
+export function marcarComoRealizada(id) {
+  const consulta = consultas.buscarPorId(id);
+  if (!consulta || consulta.status !== "AGENDADA") throw new ErroDeNegocio("Só consultas agendadas podem ser atendidas.");
+  consultas.salvar({ ...consulta, status: "REALIZADA" });
+  invalidar(`agenda:${consulta.veterinarioId}:${consulta.data}`);
 }
