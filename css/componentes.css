@@ -73,3 +73,17 @@ select { background: #fff; }
 .paginacao button { background: none; border: 0; font: inherit; color: var(--azul); cursor: pointer; }
 .paginacao button:disabled { color: #a3aeb8; cursor: default; }
 .paginacao .atual { font-weight: 700; }
+
+/* ---- Vacinação, prescrição e pagamento ---- */
+.linha.tres { grid-template-columns: 1fr 1fr 1fr; }
+.total { font-size: 2rem; font-weight: 700; color: #14364f; letter-spacing: -.5px; margin: 6px 0 0; }
+.coluna-lateral { display: flex; flex-direction: column; gap: 16px; }
+.tabela input, .tabela select { width: 100%; }
+.folha h2 { font-size: 1.1rem; }
+.folha .cabecalho-folha { display: flex; justify-content: space-between; border-bottom: 1px solid #e6ebef; padding-bottom: 12px; margin-bottom: 12px; }
+@media (max-width: 800px) { .linha.tres { grid-template-columns: 1fr; } }
+@media print {
+  .topo, .menu, .cabecalho, .filtros, .formulario, .aviso, .nao-imprimir { display: none !important; }
+  .corpo { display: block; }
+  .folha { border: 0; box-shadow: none; }
+}

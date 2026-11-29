@@ -79,3 +79,18 @@ export function consultarProntuario(animalId, autor, { pagina = 1, porPagina = 5
   publicar("ProntuarioAcessado", { autor, recurso: "animal", recursoId: animalId });   // a Auditoria registra
   return { animal: { id: animal.id, nome: animal.nome }, itens, total: todos.length, pagina: atual, totalPaginas };
 }
+
+// ---- Usadas pelo módulo Prescrição (REQ 13), pela interface pública ----
+export const buscarAtendimento = (id) => {
+  const a = atendimentos.buscarPorId(id);
+  return a ? { ...a } : null;
+};
+
+// Atendimentos do veterinário logado, do mais recente para o mais antigo (com nome do animal e do tutor).
+export function atendimentosDoVeterinario(autor) {
+  const veterinario = veterinarioDoAutor(autor);
+  return atendimentos.listar()
+    .filter((a) => a.veterinarioId === veterinario.id)
+    .sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora))
+    .map((a) => { const animal = buscarAnimal(a.animalId); return { id: a.id, data: a.data, hora: a.hora, diagnostico: a.diagnostico, animalNome: animal.nome, tutorNome: animal.tutorNome }; });
+}

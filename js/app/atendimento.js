@@ -63,6 +63,11 @@ function iniciar() {
       const detalhe = criar("dl", { class: "detalhe", hidden: "hidden" }, [
         criar("dt", { texto: "Anamnese" }), criar("dd", { texto: a.anamnese }),
         criar("dt", { texto: "Procedimentos" }), criar("dd", { texto: a.procedimentos || "—" }),
+        criar("dt", { texto: "Prescrição" }),
+        criar("dd", {}, a.prescricao
+          ? [...a.prescricao.itens.map((i) => criar("div", { texto: `${i.medicamento} — ${i.posologia} (${i.duracao})` })),
+             ...(a.prescricao.orientacoes ? [criar("div", { texto: `Orientações: ${a.prescricao.orientacoes}`, class: "subtitulo", style: "margin:4px 0 0" })] : [])]
+          : [criar("span", { texto: "—" })]),
       ]);
       const botao = criar("button", { texto: "Abrir", type: "button", class: "botao secundario pequeno", onclick: () => {
         detalhe.hidden = !detalhe.hidden; botao.textContent = detalhe.hidden ? "Abrir" : "Fechar";
@@ -72,7 +77,7 @@ function iniciar() {
           criar("span", { class: "marcador" }), criar("span", { texto: paraBR(a.data), class: "data" }),
           criar("div", { class: "resumo-registro" }, [
             criar("div", { texto: a.diagnostico, style: "font-weight:500" }),
-            criar("div", { texto: `${a.veterinarioNome} · ${a.hora}`, class: "subtitulo", style: "margin:0;font-size:.85rem" }),
+            criar("div", { texto: `${a.veterinarioNome} · ${a.hora}${a.prescricao ? " · prescrição anexada" : ""}`, class: "subtitulo", style: "margin:0;font-size:.85rem" }),
           ]), botao,
         ]), detalhe,
       ]));

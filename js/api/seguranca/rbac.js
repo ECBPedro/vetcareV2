@@ -50,6 +50,11 @@ const PERMISSOES = {
   "agenda:agendar":         ["RECEPCIONISTA"],
   "atendimento:registrar":  ["VETERINARIO"],
   "prontuario:consultar":   ["VETERINARIO"],
+  "vacina:registrar":       ["VETERINARIO"],
+  "vacina:consultar":       ["VETERINARIO"],
+  "prescricao:emitir":      ["VETERINARIO"],
+  "pagamento:registrar":    ["RECEPCIONISTA"],
+  "pagamento:consultar":    ["ADMINISTRADOR", "RECEPCIONISTA"],
   "auditoria:consultar":    ["ADMINISTRADOR"],
 };
 

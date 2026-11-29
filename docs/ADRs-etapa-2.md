@@ -32,3 +32,13 @@ Numeração continua a da Etapa 1 (ADR 01 a 04). Todas com status **Aceito**.
 - **O que mudou:** a Etapa 1 previa um barramento de eventos consumido por Notificações e Auditoria. Foi implementado um barramento **em memória** (`compartilhado/eventos.js`) e a Auditoria registra apenas dois eventos, `AtendimentoRegistrado` e `ProntuarioAcessado`. **Notificações (REQ 16) continuam adiadas.**
 - **Justificativa:** o protótipo promete "este acesso será registrado na trilha de auditoria" e dados clínicos exigem rastreabilidade (Segurança e LGPD). O Prontuário só publica o evento; a Auditoria assina, sem um módulo conhecer o outro, como na Etapa 1.
 - **Consequências:** (+) trilha com quem, o quê e quando, sem conteúdo clínico, consultável pelo Administrador (`auditoria.controller.js`). (−) o barramento vive só na página aberta (não há *outbox* nem entrega garantida); a trilha fica no `localStorage` e não há tela para consultá-la; sem Notificações nenhum e-mail é enviado.
+
+## ADR 11 – "Enviar ao tutor" e lembrete de vacina sem o módulo Notificações
+- **O que mudou:** o protótipo prevê o botão "Enviar ao tutor" na prescrição e um lembrete ao tutor após registrar a vacina. Sem o módulo Notificações (REQ 16), **nada é enviado**: "Enviar ao tutor" apenas marca a prescrição como *disponibilizada* e a folha pode ser **impressa**; a tela de vacinação deixa claro que o lembrete depende do REQ 16.
+- **Justificativa:** o envio de e-mail pertence ao módulo Notificações, adiado na ADR 10. Os eventos `VacinaRegistrada` e `PrescricaoDisponibilizada` já são publicados, então o módulo pode ser ligado depois sem alterar Vacinação nem Prescrição.
+- **Consequências:** (+) a prescrição já pode ser entregue em papel. (−) o tutor não recebe nada automaticamente.
+
+## ADR 12 – Preço único da consulta no Financeiro
+- **O que mudou:** a Etapa 1 só dizia que o sistema registra pagamentos de consultas e procedimentos. Foi adotado um **valor único de R$ 180,00 por consulta realizada** (`VALOR_DA_CONSULTA`), sem catálogo de procedimentos. O pagamento pode ser parcial (vários pagamentos até quitar) e os valores ficam em centavos.
+- **Justificativa:** o documento de requisitos não define tabela de preços; um valor fixo permite calcular o "total a receber" e validar o saldo sem criar um cadastro novo.
+- **Consequências:** (+) regra simples e testada (excesso de valor, parcelamento só no crédito, datas). (−) procedimentos com preços diferentes exigiriam um cadastro de serviços (trabalho futuro).

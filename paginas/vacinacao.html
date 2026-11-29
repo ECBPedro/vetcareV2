@@ -20,8 +20,24 @@
   <div class="corpo">
     <nav id="menu" class="menu"></nav>
     <main class="conteudo">
-      <h1>Vacinação</h1>
-      <div class="cartao">Funcionalidade prevista para uma próxima sprint (REQ 12).</div>
+      <div class="cabecalho"><h1>Vacinação</h1><p class="subtitulo" id="subtitulo">Escolha o animal para ver a carteira de vacinação.</p></div>
+      <p id="aviso" class="aviso" hidden></p>
+      <div class="filtros"><div><label for="animal">Animal</label><select id="animal"></select></div></div>
+      <div class="cartao" style="padding:0;overflow:hidden">
+        <table class="tabela" style="margin:0"><thead><tr><th>Vacina</th><th>Aplicada em</th><th>Próxima dose</th></tr></thead><tbody id="lista"></tbody></table>
+      </div>
+
+      <form id="form-vacina" class="cartao formulario" novalidate style="margin-top:24px">
+        <h2>Registrar vacina</h2>
+        <div class="linha tres">
+          <div><label for="tipo">Tipo da vacina</label>
+            <select id="tipo" name="tipo"><option value="">Selecione</option><option>V8</option><option>V10 (múltipla)</option><option>Antirrábica</option><option>Gripe canina</option><option>Leishmaniose</option><option>Giárdia</option><option>Tríplice felina</option><option>Quádrupla felina</option><option>Outra</option></select></div>
+          <div><label for="aplicacao">Data de aplicação</label><input id="aplicacao" name="aplicacao" type="date"></div>
+          <div><label for="proxima">Próxima dose (opcional)</label><input id="proxima" name="proximaDose" type="date"></div>
+        </div>
+        <p class="aviso sucesso" style="margin:8px 0 0">A previsão da próxima dose fica registrada na carteira do animal. O lembrete ao tutor depende do módulo de Notificações (REQ 16).</p>
+        <div class="acoes"><button type="reset" class="botao secundario">Cancelar</button><button type="submit" class="botao">Registrar vacina</button></div>
+      </form>
     </main>
   </div>
 

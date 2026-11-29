@@ -80,3 +80,16 @@ export function marcarComoRealizada(id) {
   consultas.salvar({ ...consulta, status: "REALIZADA" });
   invalidar(`agenda:${consulta.veterinarioId}:${consulta.data}`);
 }
+
+// Consultas já atendidas, da mais recente para a mais antiga (usada pelo Financeiro, REQ 14).
+export function consultasRealizadas() {
+  return consultas.listar()
+    .filter((c) => c.status === "REALIZADA")
+    .sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora))
+    .map((c) => ({
+      id: c.id, data: c.data, hora: c.hora,
+      animalNome: buscarAnimal(c.animalId)?.nome ?? "—",
+      tutorNome: buscarTutor(c.tutorId)?.nome ?? "—",
+      veterinarioNome: buscarVeterinario(c.veterinarioId)?.nome ?? "—",
+    }));
+}

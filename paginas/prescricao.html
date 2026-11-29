@@ -20,8 +20,32 @@
   <div class="corpo">
     <nav id="menu" class="menu"></nav>
     <main class="conteudo">
-      <h1>Prescrição</h1>
-      <div class="cartao">Funcionalidade prevista para uma próxima sprint (REQ 13).</div>
+      <div class="cabecalho"><h1>Emitir prescrição</h1><p class="subtitulo" id="subtitulo">Escolha o atendimento.</p></div>
+      <p id="aviso" class="aviso" hidden></p>
+      <div class="filtros"><div><label for="atendimento">Atendimento</label><select id="atendimento"></select></div></div>
+
+      <form id="form-prescricao" class="cartao formulario" novalidate>
+        <table class="tabela" style="margin:0 0 8px">
+          <thead><tr><th>Medicamento</th><th>Posologia</th><th>Duração</th><th></th></tr></thead>
+          <tbody id="itens"></tbody>
+        </table>
+        <div><button type="button" id="adicionar" class="botao secundario">+ Adicionar item</button></div>
+        <label for="orientacoes" style="margin-top:12px">Orientações ao tutor</label><textarea id="orientacoes" name="orientacoes"></textarea>
+        <div class="acoes">
+          <button type="button" id="cancelar" class="botao secundario">Cancelar</button>
+          <button type="button" id="enviar" class="botao secundario" disabled>Enviar ao tutor</button>
+          <button type="submit" id="emitir" class="botao">Emitir prescrição</button>
+        </div>
+      </form>
+
+      <section id="folha" class="cartao folha" style="margin-top:24px" hidden>
+        <div class="cabecalho-folha"><div><h2>Prescrição veterinária</h2><div class="subtitulo" id="fl-data" style="margin:0"></div></div><strong>VetCare Clínica Veterinária</strong></div>
+        <p id="fl-paciente"></p>
+        <table class="tabela"><thead><tr><th>Medicamento</th><th>Posologia</th><th>Duração</th></tr></thead><tbody id="fl-itens"></tbody></table>
+        <p id="fl-orientacoes"></p>
+        <p id="fl-veterinario" style="margin-top:24px"></p>
+        <div class="acoes nao-imprimir"><button type="button" id="imprimir" class="botao secundario">Imprimir</button></div>
+      </section>
     </main>
   </div>
 
