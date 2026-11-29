@@ -27,7 +27,7 @@ Precisa só de um navegador e do Python (ou qualquer servidor de arquivos estát
 
 ```bash
 git clone https://github.com/ECBPedro/vetcareV2.git
-cd vetcare
+cd vetcareV2
 python3 -m http.server 8000
 ```
 Abra http://localhost:8000 no navegador. (Não abra o `index.html` com duplo clique: os módulos JavaScript exigem um servidor.)
