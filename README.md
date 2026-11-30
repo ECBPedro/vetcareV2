@@ -1,6 +1,6 @@
 # VetCare
 
-Sistema de gestão para clínica veterinária (Trabalho II – Engenharia de Software 1, UFBA).
+Sistema de gestão para clínica veterinária (Trabalho Final – Engenharia de Software 1, UFBA).
 Feito só com **HTML, CSS e JavaScript** (sem servidor e sem banco de dados). Estilo arquitetural: **monolito modular**.
 
 ## Requisitos implementados:
@@ -17,9 +17,13 @@ Feito só com **HTML, CSS e JavaScript** (sem servidor e sem banco de dados). Es
 | 09 | Consultar Agenda | `paginas/agenda.html` (dia, semana, profissional) |
 | 10 | Registrar Atendimento | `paginas/atendimento.html` (perfil Veterinário), botão "Atender" na agenda |
 | 11 | Manter Prontuário | aba "Histórico" de `paginas/atendimento.html` |
+| 12 | Registrar Vacinação | `paginas/vacinacao.html` (perfil Veterinário) |
+| 13 | Emitir Prescrição | `paginas/prescricao.html` (perfil Veterinário); a prescrição aparece no histórico do prontuário |
+| 14 | Registrar Pagamento | `paginas/pagamentos.html` (perfil Recepcionista) |
+| 15 | Dashboard Financeiro | `paginas/dashboard.html` (perfil Administrador); valores recebidos, atendimentos e ticket médio por período |
 
 
-As demais telas existem, mas mostram "prevista para uma próxima sprint".
+**14 de 17 requisitos (82,4%) estão implementados**, incluindo todos os de prioridade Alta. Faltam o 03 (Recuperar Senha), o 16 (Notificar Tutor) e o 17 (Relatórios): as telas deles mostram "prevista para uma próxima sprint".
 As decisões que diferem da Etapa 1 estão em [`docs/ADRs-etapa-2.md`](docs/ADRs-etapa-2.md).
 
 ## Como rodar

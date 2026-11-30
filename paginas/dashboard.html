@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
   <header class="topo">
@@ -20,8 +21,34 @@
   <div class="corpo">
     <nav id="menu" class="menu"></nav>
     <main class="conteudo">
-      <h1>Dashboard financeiro</h1>
-      <div class="cartao">Funcionalidade prevista para uma próxima sprint (REQ 15).</div>
+      <div class="cabecalho cabecalho-acao">
+        <div><h1>Dashboard financeiro</h1><p id="subtitulo" class="subtitulo"></p></div>
+        <form id="form-periodo" class="filtros" novalidate>
+          <div><label for="de">De</label><input id="de" name="de" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off"></div>
+          <div><label for="ate">Até</label><input id="ate" name="ate" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off"></div>
+          <button type="submit" class="botao">Aplicar</button>
+        </form>
+      </div>
+      <div class="atalhos">
+        <span class="rotulo">Atalhos:</span>
+        <button type="button" class="botao secundario" data-periodo="30dias">Últimos 30 dias</button>
+        <button type="button" class="botao secundario" data-periodo="mes">Este mês</button>
+        <button type="button" class="botao secundario" data-periodo="ano">Este ano</button>
+      </div>
+      <p id="aviso" class="aviso" hidden></p>
+
+      <div class="indicadores">
+        <div class="cartao"><p class="rotulo">Valores recebidos</p><p id="recebido" class="total">R$ 0,00</p></div>
+        <div class="cartao"><p class="rotulo">Atendimentos</p><p id="atendimentos" class="total">0</p></div>
+        <div class="cartao"><p class="rotulo">Ticket médio</p><p id="ticket" class="total">R$ 0,00</p></div>
+      </div>
+
+      <div class="cartao">
+        <h2>Valores recebidos por semana</h2>
+        <p id="atualizado" class="atualizado"></p>
+        <div id="grafico" class="grafico"></div>
+        <p id="grafico-vazio" class="subtitulo" hidden>Nenhum pagamento recebido neste período.</p>
+      </div>
     </main>
   </div>
 

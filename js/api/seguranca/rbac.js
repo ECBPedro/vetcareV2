@@ -56,6 +56,7 @@ const PERMISSOES = {
   "pagamento:registrar":    ["RECEPCIONISTA"],
   "pagamento:consultar":    ["ADMINISTRADOR", "RECEPCIONISTA"],
   "auditoria:consultar":    ["ADMINISTRADOR"],
+  "dashboard:consultar":    ["ADMINISTRADOR"],
 };
 
 export function temPermissao(perfil, acao) {
